@@ -183,6 +183,22 @@
     
   </head>
   <body>
+
+    <div id="menu-overlay" class="overlay show">
+      <h2 style="font-size: 2.5rem; color: var(--accent); margin-bottom: 8px;">CORTA FRUTAS</h2>
+      <p style="margin-bottom: 24px;">¡Corta frutas, evita las bombas y bate tu récord!</p>
+      <div style="display: flex; gap: 16px; flex-direction: column; width: 220px;">
+        <button id="btn-play">JUGAR</button>
+        <button id="btn-scores" style="background: #1b8487; color: #fff;">PUNTUACIONES</button>
+      </div>
+    </div>
+
+    <div id="scores-overlay" class="overlay">
+      <h2>MEJORES PUNTUACIONES</h2>
+      <p style="font-size: 1.2rem; color: var(--text); margin-bottom: 24px;">Récord actual: <span id="best-score-display">0</span> pts</p>
+      <button id="btn-back-menu">VOLVER</button>
+    </div>
+
     <div class="game-header">
       <div class="hud">
         <div class="player">Score <span id="score-val">0</span></div>

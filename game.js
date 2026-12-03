@@ -1,3 +1,34 @@
+
+const menuOverlay = document.getElementById('menu-overlay');
+const scoresOverlay = document.getElementById('scores-overlay');
+const btnPlay = document.getElementById('btn-play');
+const btnScores = document.getElementById('btn-scores');
+const btnBackMenu = document.getElementById('btn-back-menu');
+const bestScoreDisplay = document.getElementById('best-score-display');
+
+let gameState = 'MENU'; // MENU, PLAYING, SCORES, GAMEOVER
+
+btnPlay.addEventListener('click', () => {
+  menuOverlay.classList.remove('show');
+  scoresOverlay.classList.remove('show');
+  gameState = 'PLAYING';
+  reset();
+});
+
+btnScores.addEventListener('click', () => {
+  const best = localStorage.getItem('fruitninja_best') || 0;
+  bestScoreDisplay.textContent = best;
+  menuOverlay.classList.remove('show');
+  scoresOverlay.classList.add('show');
+  gameState = 'SCORES';
+});
+
+btnBackMenu.addEventListener('click', () => {
+  scoresOverlay.classList.remove('show');
+  menuOverlay.classList.add('show');
+  gameState = 'MENU';
+});
+
 /* ============================================================
    Corta Frutas - Reglas basicas clasicas
    ============================================================ */
@@ -161,7 +192,7 @@ function createParticles(x, y, color, count) {
   }
 }
 
-function endGame() {
+function endGame() { gameState = 'GAMEOVER';
   gameOver = true;
   overlayTitle.textContent = 'Fin del juego';
   overlayMsg.textContent = 'Score final: ';
@@ -171,7 +202,7 @@ function endGame() {
 }
 
 
-function reset() {
+function reset() { gameState = 'PLAYING';
   clearInterval(timer);
   fruits = [];
   slices = [];
