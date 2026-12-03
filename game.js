@@ -1,4 +1,56 @@
 
+function drawFruit(f) {
+  ctx.save();
+  ctx.translate(f.x, f.y);
+  ctx.rotate(f.angle);
+  
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = '#201744';
+  ctx.fillStyle = f.color;
+
+  if (f.bomb) {
+    // Bomb drawing
+    ctx.beginPath();
+    ctx.arc(0, 0, f.radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+    // Fuse
+    ctx.beginPath();
+    ctx.moveTo(0, -f.radius);
+    ctx.quadraticCurveTo(10, -f.radius - 15, 20, -f.radius - 10);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#f7c23c';
+    ctx.stroke();
+    // Spark
+    ctx.fillStyle = '#f7c23c';
+    ctx.beginPath();
+    ctx.arc(20, -f.radius - 10, 6, 0, Math.PI * 2);
+    ctx.fill();
+  } else {
+    // Fruit drawing
+    ctx.beginPath();
+    ctx.arc(0, 0, f.radius, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Inner detail / highlight / leaf
+    ctx.fillStyle = '#fff1d2';
+    ctx.beginPath();
+    ctx.arc(-f.radius * 0.3, -f.radius * 0.3, f.radius * 0.25, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Leaf on top
+    ctx.fillStyle = '#2ed573';
+    ctx.beginPath();
+    ctx.ellipse(0, -f.radius - 4, 8, 14, Math.PI / 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  ctx.restore();
+}
+
+
 const menuOverlay = document.getElementById('menu-overlay');
 const scoresOverlay = document.getElementById('scores-overlay');
 const btnPlay = document.getElementById('btn-play');
